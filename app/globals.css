@@ -375,27 +375,130 @@ th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color
 .status { background: var(--gold-soft); color: var(--gold-dark); font-weight: 600; border: 1px solid var(--border); padding: 0.2rem 0.6rem; border-radius: var(--radius); font-size: 0.8rem; }
 
 /* ---------- Footer ---------- */
-.footer { margin-top: 4rem; background: var(--accent); color: #eaf3ec; }
-.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 2rem; padding-top: 3rem; padding-bottom: 2rem; align-items: start; }
-.footer nav { display: flex; flex-direction: column; gap: 0.35rem; }
-.footer nav h3 {
-  margin: 0 0 0.55rem; font-size: 0.74rem; font-weight: 800;
-  text-transform: uppercase; letter-spacing: 0.16em; color: #f2c66d;
+/* Rich deep-teal footer: gold accent line on top, subtle radial
+   glows, original logo on a light plate, social + contact +
+   newsletter + trust pills so no area feels empty. */
+.footer {
+  margin-top: 3.5rem; color: #eaf3ec; position: relative;
+  background:
+    radial-gradient(560px 260px at 12% 0%, rgba(223,163,60,0.16), transparent 65%),
+    radial-gradient(640px 300px at 88% 100%, rgba(255,255,255,0.07), transparent 65%),
+    linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%);
+  border-top: 3px solid var(--gold);
 }
-.footer nav a { color: #cfe0d4; font-size: 0.92rem; padding: 0.22rem 0; }
-.footer nav a:hover { color: #f2c66d; text-decoration: none; }
-.footer-note { color: #cfe0d4; max-width: 32ch; margin-top: 0.8rem; }
-.footer-bottom { border-top: 1px solid rgba(255,255,255,0.2); padding-top: 1rem; padding-bottom: 1.4rem; color: #bcd2c2; font-size: 0.85rem; }
+.footer-grid {
+  display: grid; align-items: start;
+  grid-template-columns: 1.45fr 1.25fr 0.75fr 0.85fr 1.35fr;
+  gap: 1.6rem 1.8rem; padding-top: 2.2rem; padding-bottom: 1.4rem;
+}
+.footer h3 {
+  margin: 0 0 0.65rem; font-size: 0.74rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.16em; color: #f2c66d;
+  padding-bottom: 0.4rem; position: relative;
+}
+.footer h3::after {
+  content: ""; position: absolute; left: 0; bottom: 0;
+  width: 26px; height: 2px; border-radius: 2px; background: var(--gold);
+}
+.footer nav { display: flex; flex-direction: column; gap: 0.3rem; }
+.footer nav a, .footer-contact a, .footer-contact-line {
+  color: #cfe0d4; font-size: 0.92rem; padding: 0.2rem 0;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+.footer nav a:hover, .footer-contact a:hover {
+  color: #f2c66d; text-decoration: none; transform: translateX(3px);
+}
+/* Shop has 11 links: two link columns keep the column short. */
+.footer-shop { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; }
+.footer-shop h3 { grid-column: 1 / -1; }
+/* Original logo on a light sage plate: contrast handled by plate. */
+.footer-logo-plate {
+  display: inline-flex; align-items: center;
+  background: linear-gradient(135deg, #f7faf3, var(--surface));
+  border: 1px solid rgba(255,255,255,0.5); border-radius: 14px;
+  padding: 0.55rem 0.9rem; box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.footer-logo-plate:hover { text-decoration: none; transform: translateY(-2px); }
+.footer .brand-logo-large { height: 3rem; } /* 48px, ~230px wide */
+.footer-note { color: #cfe0d4; max-width: 34ch; margin-top: 0.75rem; font-size: 0.92rem; }
+/* Social icon circles */
+.footer-socials { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.9rem; }
+.footer-social {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #eaf3ec; background: rgba(255,255,255,0.09);
+  border: 1px solid rgba(255,255,255,0.22);
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.footer-social:hover {
+  background: var(--gold); color: #3a2a08; text-decoration: none;
+  transform: translateY(-2px);
+}
+/* Contact + newsletter column */
+.footer-contact { display: flex; flex-direction: column; gap: 0.3rem; }
+.footer-contact a, .footer-contact-line {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+}
+.footer-contact svg { color: #f2c66d; flex-shrink: 0; }
+.footer-news-label { color: #cfe0d4; font-size: 0.88rem; margin: 0.7rem 0 0.45rem; }
+.footer-news-form {
+  display: flex; align-items: stretch; overflow: hidden;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.28);
+  border-radius: 999px; max-width: 320px;
+}
+.footer-news-form input {
+  flex: 1; min-width: 0; border: 0; background: transparent;
+  color: #fff; padding: 0.6rem 0.95rem; font-size: 0.9rem; width: auto;
+}
+.footer-news-form input::placeholder { color: #bcd2c2; }
+.footer-news-form input:focus { outline: none; border: 0; }
+.footer-news-form button {
+  flex-shrink: 0; width: 46px; border: 0; cursor: pointer;
+  background: var(--gold); color: #3a2a08;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background 0.15s ease;
+}
+.footer-news-form button:hover { background: #f2c66d; }
+.footer-news-done { color: #f2c66d; font-weight: 600; font-size: 0.92rem; margin: 0.2rem 0; }
+/* Trust pills row */
+.footer-trust {
+  display: flex; flex-wrap: wrap; gap: 0.6rem;
+  padding-top: 0.4rem; padding-bottom: 1.3rem;
+}
+.footer-trust-pill {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.85rem; font-weight: 600; color: #eaf3ec;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 999px; padding: 0.45rem 0.9rem;
+}
+.footer-trust-pill svg { color: #f2c66d; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.18);
+  padding-top: 0.9rem; padding-bottom: 1.1rem;
+  color: #bcd2c2; font-size: 0.85rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.footer-bottom p { margin: 0; }
+.back-to-top {
+  flex-shrink: 0; display: inline-flex; align-items: center; gap: 0.4rem;
+  background: rgba(255,255,255,0.09); color: #eaf3ec; cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.22); border-radius: 999px;
+  padding: 0.45rem 0.9rem; font: inherit; font-size: 0.82rem; font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.back-to-top:hover { background: var(--gold); color: #3a2a08; }
 
 /* ---------- Responsive: grids collapse, nav becomes drawer ---------- */
 @media (max-width: 1024px) {
   .tile-grid { grid-template-columns: repeat(3, 1fr); }
   .promo-grid { grid-template-columns: repeat(2, 1fr); }
   .product-grid { grid-template-columns: repeat(3, 1fr); }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
-  /* Tablet: the long Shop list flows into two link columns. */
-  .footer-shop { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; }
-  .footer-shop h3 { grid-column: 1 / -1; }
+  /* Tablet footer: brand + contact span wide, link groups pair up. */
+  .footer-grid { grid-template-columns: 1fr 1fr 1fr; gap: 1.4rem 1.6rem; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-contact { grid-column: span 1; }
 }
 /* 9 nav labels + wide logo + 4 icons cannot share one line below
    ~1180px without wrapping, so the drawer takes over there. */
@@ -430,23 +533,33 @@ th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color
   .header-actions { gap: 0; }
   .announcement { font-size: 0.72rem; padding: 0.45rem 0.75rem; gap: 0.15rem 0.9rem; }
   .logo-link { height: 44px; } /* full tap target, cropped mark */
-  /* Compact mobile footer: brand + Shop span both columns (Shop
-     links in two columns), Help/Company sit side by side. This
-     roughly halves the old single-column footer height. */
+  /* Compact rich mobile footer: brand/social, Shop 2-col,
+     Help/Company side by side, contact+newsletter full width,
+     trust pills wrap tight — no dead empty space. */
   .footer { margin-top: 2.5rem; }
   .footer-grid {
-    grid-template-columns: 1fr 1fr; gap: 1.35rem 1rem;
-    padding-top: 1.6rem; padding-bottom: 1.2rem;
+    grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem;
+    padding-top: 1.5rem; padding-bottom: 1rem;
   }
-  .footer-brand, .footer-shop { grid-column: 1 / -1; }
-  .footer .brand-logo-large { height: 2.75rem; } /* 44px, was 64px */
-  .footer-note { margin-top: 0.45rem; font-size: 0.88rem; max-width: none; }
+  .footer-brand, .footer-shop, .footer-contact { grid-column: 1 / -1; }
+  .footer-logo-plate { padding: 0.45rem 0.75rem; border-radius: 12px; }
+  .footer .brand-logo-large { height: 2.5rem; } /* 40px, ~192px wide */
+  .footer-note { margin-top: 0.6rem; font-size: 0.88rem; max-width: none; }
   .footer-note-extra { display: none; } /* short note on phones */
-  .footer nav { gap: 0.1rem; }
-  .footer nav h3 { margin-bottom: 0.35rem; }
-  .footer nav a { padding: 0.42rem 0; font-size: 0.9rem; } /* ~37px rows */
-  .footer-bottom { padding-top: 0.8rem; padding-bottom: 1rem; font-size: 0.78rem; text-align: center; }
-  .footer-bottom p { margin: 0; }
+  .footer-socials { margin-top: 0.75rem; gap: 0.5rem; }
+  .footer-social { width: 40px; height: 40px; } /* easy tap target */
+  .footer nav { gap: 0.05rem; }
+  .footer h3 { margin-bottom: 0.5rem; }
+  .footer nav a { padding: 0.4rem 0; font-size: 0.9rem; } /* ~36px rows */
+  .footer-contact a, .footer-contact-line { padding: 0.32rem 0; font-size: 0.9rem; }
+  .footer-news-form { max-width: none; }
+  .footer-news-form input { padding: 0.7rem 0.95rem; }
+  .footer-trust { gap: 0.5rem; padding-bottom: 1.1rem; }
+  .footer-trust-pill { font-size: 0.8rem; padding: 0.42rem 0.75rem; }
+  .footer-bottom {
+    flex-direction: column; text-align: center; gap: 0.65rem;
+    padding-top: 0.85rem; padding-bottom: 1rem; font-size: 0.78rem;
+  }
 }
 @media (max-width: 560px) {
   .tile-grid { grid-template-columns: repeat(2, 1fr); }

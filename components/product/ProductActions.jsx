@@ -5,6 +5,7 @@
 // client components is the core App Router performance pattern.
 import { useState } from "react";
 import QuantitySelector from "@/components/ui/QuantitySelector";
+import Icon from "@/components/ui/Icon";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
 
@@ -26,7 +27,7 @@ export default function ProductActions({ product }) {
         onClick={() => toggle(product.slug)}
         aria-pressed={wished}
       >
-        {wished ? "♥ Saved" : "♡ Wishlist"}
+        <Icon name="heart" size={17} filled={wished} /> {wished ? "Saved" : "Wishlist"}
       </button>
     </div>
   );

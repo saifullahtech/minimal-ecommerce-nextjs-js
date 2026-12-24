@@ -8,6 +8,7 @@ import { primaryNav, utilityNav } from "@/lib/data/navigation";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
 import Logo from "@/components/layout/Logo";
+import Icon from "@/components/ui/Icon";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -25,7 +26,7 @@ export default function Header() {
           aria-expanded={menuOpen}
           aria-label="Toggle menu"
         >
-          ☰
+          <Icon name={menuOpen ? "close" : "menu"} />
         </button>
 
         {/* Brand logo: reusable component, see components/layout/Logo.jsx */}
@@ -42,14 +43,14 @@ export default function Header() {
 
         <div className="header-actions">
           <button type="button" className="icon-btn" onClick={() => setSearchOpen((open) => !open)} aria-expanded={searchOpen} aria-label="Search">
-            ⌕
+            <Icon name="search" />
           </button>
-          <Link href="/account" className="icon-btn" aria-label="Account">○</Link>
+          <Link href="/account" className="icon-btn" aria-label="Account"><Icon name="user" /></Link>
           <Link href="/wishlist" className="icon-btn" aria-label={`Wishlist, ${wishCount} items`}>
-            ♡{wishCount ? <span className="count-badge">{wishCount}</span> : null}
+            <Icon name="heart" filled={wishCount > 0} />{wishCount ? <span className="count-badge">{wishCount}</span> : null}
           </Link>
           <button type="button" className="icon-btn" onClick={() => setDrawerOpen(true)} aria-label={`Open cart, ${count} items`}>
-            ▢{count ? <span className="count-badge">{count}</span> : null}
+            <Icon name="bag" />{count ? <span className="count-badge">{count}</span> : null}
           </button>
         </div>
       </div>

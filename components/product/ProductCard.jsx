@@ -7,6 +7,7 @@ import Link from "next/link";
 import Badge from "@/components/ui/Badge";
 import Price from "@/components/ui/Price";
 import Rating from "@/components/ui/Rating";
+import Icon from "@/components/ui/Icon";
 import ProductVisual from "./ProductVisual";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
@@ -30,7 +31,7 @@ export default function ProductCard({ product }) {
           aria-pressed={wished}
           aria-label={wished ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
         >
-          {wished ? "♥" : "♡"}
+          <Icon name="heart" size={19} filled={wished} />
         </button>
       </div>
       <div className="product-card-body">

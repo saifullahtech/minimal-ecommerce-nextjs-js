@@ -1,12 +1,16 @@
-// Product visual with two modes:
-//  1. image set   -> shows YOUR product photo (plain <img> so any
-//     /public path works; swap to next/image later for optimisation).
+// Product/section visual with two modes:
+//  1. image set   -> shows the photo (plain <img> so any URL or
+//     /public path works; swap to next/image later if you want
+//     optimisation). Prototype photos are free Pexels stock URLs
+//     stored in the data files; backend image URLs will drop into
+//     the same `image` field with no component change.
 //  2. image null  -> muted CSS placeholder panel (category colour +
-//     geometric symbol + initials), square like the reference grid.
-// No third-party photos are hotlinked or embedded.
-// To add photos: set `image: "/products/<slug>.jpg"` in
-// lib/data/products.js and drop the file in /public/products/.
-export default function ProductVisual({ panel, label, image = null, large = false }) {
+//     geometric symbol + initials) as a graceful fallback.
+// Shapes: default portrait 4/5 (product cards, tiles), `large`
+// portrait for the product detail page, `wide` landscape 3/2 for
+// hero / promo / category banners. CSS lives in globals.css
+// (.visual, .visual-large, .visual-wide, .visual-img).
+export default function ProductVisual({ panel, label, image = null, large = false, wide = false }) {
   const { bg, accent, symbol } = panel || { bg: "#f0ece2", accent: "#7d7466", symbol: "○" };
   const initials = (label || "")
     .split(" ")
@@ -14,10 +18,11 @@ export default function ProductVisual({ panel, label, image = null, large = fals
     .map((word) => word[0])
     .join("")
     .toUpperCase();
+  const shapeClass = wide ? "visual visual-wide" : large ? "visual visual-large" : "visual";
 
   if (image) {
     return (
-      <div className={large ? "visual visual-large" : "visual"} style={{ background: bg }}>
+      <div className={shapeClass} style={{ background: bg }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="visual-img" src={image} alt={label || "Product image"} loading="lazy" />
       </div>
@@ -26,7 +31,7 @@ export default function ProductVisual({ panel, label, image = null, large = fals
 
   return (
     <div
-      className={large ? "visual visual-large" : "visual"}
+      className={shapeClass}
       style={{ background: bg }}
       role="img"
       aria-label={label ? `Placeholder image for ${label}` : "Placeholder image"}

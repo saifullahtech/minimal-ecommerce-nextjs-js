@@ -11,7 +11,7 @@ export default function CategoryTiles() {
       <div className="tile-grid">
         {categoryTiles.map((tile) => (
           <Link key={tile.title} href={tile.href} className="tile">
-            <ProductVisual panel={tile.panel} label={tile.title} />
+            <ProductVisual panel={tile.panel} label={tile.title} image={tile.image} />
             <h3>{tile.title}</h3>
           </Link>
         ))}

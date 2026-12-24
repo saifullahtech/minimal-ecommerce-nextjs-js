@@ -4,20 +4,21 @@ This project replicates the **layout, structure and design language** of
 https://www.muji.us/ as closely as possible in Next.js + JavaScript, with
 **all static data included** so you can understand and convert it into your
 own system. It is now branded **BWS Buy Wholesale** (buywholesale.com) with
-Saifullah's teal/gold/sage theme; product images plug in at the marked spots
-below — no component rewrites needed.
+Saifullah's teal/gold/sage theme. Prototype photos are free stock images
+from Pexels (free license) in each item's `image` field; your own/backend
+images plug into the same fields — no component rewrites needed.
 
 > IP note: only **factual** data was extracted (product names, prices,
-> badges, category/section labels and order). No logo, product photos or
-> long marketing copy were downloaded, hotlinked or embedded. Product
-> descriptions are short original one-liners. Branding is BWS Buy Wholesale
-> and visuals are CSS placeholder panels until you add your photos.
+> badges, category/section labels and order). No logo or long marketing
+> copy was copied. Product descriptions are short original one-liners.
+> Branding is BWS Buy Wholesale; photos are free Pexels stock images
+> (prototype only — replace with your own product photography).
 
 ## Data files
 
 | File | What it contains | Source |
 |---|---|---|
-| `lib/data/products.js` | **52 products**: name, slug, category, subcategory, price, badge, original one-line description, `image: null`, `sourceUrl`, placeholder panel colours | See per-product `sourceUrl` |
+| `lib/data/products.js` | **52 products**: name, slug, category, subcategory, price, badge, original one-line description, `image` (Pexels stock URL), `sourceUrl`, placeholder panel colours | See per-product `sourceUrl` |
 | `lib/data/categories.js` | **9 categories** (Apparel, Home, Bedding, Tableware, Stationery, Aroma & Fragrances, Bags, Travel, Snacks) with subcategories + taglines | muji.us collection structure |
 | `lib/data/navigation.js` | Primary nav (New Arrivals, Apparel, Home, Bedding, Tableware, Stationery, Aroma & Fragrances, Bags, Gift Guide), utility nav, apparel sub-nav | muji.us top-level structure |
 | `lib/data/sections.js` | Homepage in reference order: announcement, gift-guide hero, 6 category tiles, 4 seasonal promos, 3 home stories, "Discover What's New" | https://www.muji.us/ homepage |
@@ -69,18 +70,27 @@ uses `size="compact"`, footer `size="large" variant="light"`. Favicon is
 `app/globals.css` (`--accent: #14524e`, `--gold: #dfa33c`, sage
 `--bg`/`--surface`).
 
-## Swap in YOUR product images (per product)
+## Images: prototype stock now, YOUR photos later
 
-1. Put photos in `public/products/` — e.g. `public/products/boa-fleece-jacket.jpg`
-   (square images look best; the grid is 1:1 like the reference).
-2. In `lib/data/products.js` set that product's field:
+Every product (52), category (9) and homepage section currently has an
+`image` URL pointing to a free stock photo on Pexels
+(`images.pexels.com`, free license), cropped portrait 800x1000 for
+products/tiles and landscape 1200x800 for hero/promos/category banners.
+
+To swap in your own image for a product:
+
+1. Put the photo in `public/products/` — e.g.
+   `public/products/boa-fleece-jacket.jpg` (portrait 4:5 looks best;
+   the grid crops with `object-fit: cover`), or host it on your backend.
+2. In `lib/data/products.js` replace that product's `image` URL:
    ```js
-   image: "/products/boa-fleece-jacket.jpg",   // was: image: null
+   image: "/products/boa-fleece-jacket.jpg",   // was: Pexels stock URL
    ```
 3. Done — `components/product/ProductVisual.jsx` shows the photo on the
-   card, product page, cart and drawer automatically. Products still at
-   `image: null` keep the muted placeholder panel, so you can migrate
-   gradually as your images are ready.
+   card, product page, cart and drawer automatically. Setting
+   `image: null` falls back to the muted placeholder panel, so you can
+   migrate gradually. Categories (`lib/data/categories.js`) and homepage
+   sections (`lib/data/sections.js`) work the same way.
 
 ## Convert to your own system / backend later
 

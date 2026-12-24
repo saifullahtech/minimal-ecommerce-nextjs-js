@@ -6,7 +6,7 @@ import ProductVisual from "@/components/product/ProductVisual";
 export default function PromoBanner({ promo }) {
   return (
     <Link href={promo.href} className="promo">
-      <ProductVisual panel={promo.panel} label={promo.title} />
+      <ProductVisual panel={promo.panel} label={promo.title} image={promo.image} wide />
       <div className="promo-copy">
         {promo.eyebrow ? <p className="eyebrow">{promo.eyebrow}</p> : null}
         <h3>{promo.title}</h3>

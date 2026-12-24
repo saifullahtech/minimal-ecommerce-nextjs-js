@@ -8,9 +8,10 @@ logo in `components/layout/Logo.jsx`. The layout/structure follows a calm,
 reference-inspired design language (clean grids), and
 **factual static data** (product names, prices, badges, category/section
 labels — see `DATA_REFERENCE.md`) is included so the design can be studied
-and converted, but no third-party logo, product photos or marketing copy
-are used or hotlinked; descriptions are original one-liners and visuals are
-CSS placeholder panels you can swap for your own photos (see below).
+and converted, but no third-party logo or marketing copy is used;
+descriptions are original one-liners. Product/category/section photos are
+free stock images from Pexels (free license) for the prototype — swap them
+for your own/backend photos later (see below).
 
 ## Run it
 
@@ -71,10 +72,13 @@ mobile menu, newsletter/contact/auth demo forms.
 
 1. **Logo:** BWS text/SVG logo lives in `components/layout/Logo.jsx`
    (header = compact, footer = large/light). Favicon: `app/icon.svg`.
-2. **Real images:** set `image: "/products/<slug>.jpg"` per product in
-   `lib/data/products.js` (files in `public/products/`).
-   `ProductVisual.jsx` shows the photo everywhere automatically;
-   `image: null` keeps the placeholder panel. Full guide: `DATA_REFERENCE.md`.
+2. **Images:** all 52 products, 9 categories and homepage sections use
+   prototype Pexels stock photo URLs in the `image` field of
+   `lib/data/products.js` / `categories.js` / `sections.js`. Replace each
+   URL with your own photo (`"/products/<slug>.jpg"` in `public/products/`
+   or a backend URL); `ProductVisual.jsx` shows it everywhere
+   automatically, and `image: null` falls back to a placeholder panel.
+   Full guide: `DATA_REFERENCE.md`.
 3. **Real API:** replace the arrays in `lib/data/*` with `fetch()` calls that
    return the same shape; pages and components do not change.
 4. **Branding/colours:** BWS tokens (`--accent` teal, `--gold`, sage

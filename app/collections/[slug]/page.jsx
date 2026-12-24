@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import ProductGrid from "@/components/product/ProductGrid";
+import ProductVisual from "@/components/product/ProductVisual";
 import { categories, getCategory } from "@/lib/data/categories";
 import { getByCategory } from "@/lib/data/products";
 
@@ -25,6 +26,10 @@ export default async function CollectionPage({ params }) {
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Shop", href: "/shop" }, { label: category.name }]} />
       <h1>{category.name}</h1>
       <p className="page-intro">{category.tagline}.</p>
+      {/* Category banner photo (data-driven; placeholder panel if null). */}
+      <div className="collection-banner">
+        <ProductVisual panel={category.panel} label={category.name} image={category.image} wide />
+      </div>
       {category.subcategories ? (
         <div className="chip-row" style={{ marginBottom: "1.25rem" }}>
           {category.subcategories.map((sub) => (

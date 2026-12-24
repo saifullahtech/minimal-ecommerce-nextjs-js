@@ -16,7 +16,7 @@ export default function Hero() {
           <Button href={hero.secondaryCta.href} variant="outline">{hero.secondaryCta.label}</Button>
         </div>
       </div>
-      <ProductVisual panel={hero.panel} label="Gift guide" large />
+      <ProductVisual panel={hero.panel} label="Gift guide" image={hero.image} wide />
     </section>
   );
 }

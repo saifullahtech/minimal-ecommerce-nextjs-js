@@ -79,31 +79,12 @@ p { margin: 0.4rem 0; }
    in teal, domain letterspaced underneath. */
 .logo-link { display: inline-flex; flex-shrink: 0; }
 .logo-link:hover { text-decoration: none; }
-.brand-logo { display: inline-flex; align-items: center; gap: 0.55rem; line-height: 1; }
-.brand-mark {
-  font-family: "Arial Rounded MT Bold", "Helvetica Neue", Arial, sans-serif;
-  font-weight: 800; letter-spacing: -0.05em; color: var(--accent);
-  padding-bottom: 0.16em; /* room for the smile under the w */
-}
-.brand-w { position: relative; display: inline-block; }
-.brand-smile {
-  position: absolute; left: 12%; bottom: -0.14em; width: 76%; height: auto;
-  color: var(--gold); overflow: visible;
-}
-.brand-words { display: flex; flex-direction: column; gap: 0.22em; }
-.brand-name { font-weight: 800; letter-spacing: 0.04em; color: var(--accent); white-space: nowrap; }
-.brand-buy { color: var(--gold-dark); }
-.brand-domain { letter-spacing: 0.32em; color: var(--muted); white-space: nowrap; }
-.brand-logo-compact .brand-mark { font-size: 1.85rem; }
-.brand-logo-compact .brand-name { font-size: 0.72rem; }
-.brand-logo-compact .brand-domain { font-size: 0.52rem; }
-.brand-logo-large .brand-mark { font-size: 2.6rem; }
-.brand-logo-large .brand-name { font-size: 0.98rem; }
-.brand-logo-large .brand-domain { font-size: 0.68rem; }
-/* Light variant sits on the deep-teal footer. */
-.brand-logo-light .brand-mark, .brand-logo-light .brand-name { color: #fff; }
-.brand-logo-light .brand-buy { color: var(--gold); }
-.brand-logo-light .brand-domain { color: #cfe0d4; }
+/* Original logo artwork (transparent PNG extracted from the
+   provided image). Height drives the size; width follows the
+   artwork's aspect ratio. */
+.brand-logo { display: block; width: auto; object-fit: contain; }
+.brand-logo-compact { height: 2.75rem; }
+.brand-logo-large { height: 4rem; }
 .main-nav { display: flex; gap: 1rem; flex: 1; flex-wrap: wrap; }
 .main-nav a { font-size: 0.8rem; color: var(--text); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; }
 .main-nav a:hover { color: var(--accent); text-decoration: none; }
@@ -319,7 +300,7 @@ th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color
   .cart-line { grid-template-columns: 76px 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   .header-inner { gap: 0.5rem; }
-  .brand-domain { display: none; }
+  .brand-logo-compact { height: 2.1rem; }
 }
 
 .source-note { color: var(--muted); font-size: 0.82rem; }

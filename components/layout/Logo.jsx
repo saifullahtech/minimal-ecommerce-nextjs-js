@@ -1,44 +1,24 @@
-// BWS Buy Wholesale logo, drawn with text + one small SVG smile.
-// Why not an image file? Text/SVG stays crisp at every size, weighs
-// almost nothing, and recolours through the CSS variables in
-// globals.css (--accent = deep teal, --gold = mustard gold).
+// BWS Buy Wholesale logo — Saifullah's original logo artwork,
+// extracted from the image he provided (background removed, saved
+// as transparent artwork in /public). We use the real artwork instead
+// of recreating it with text, so the design stays exactly as his.
 //
 // Props:
 //   size    "compact" for the header, "large" for the footer
-//   variant "dark" on light backgrounds, "light" on the teal footer
+//   variant "dark" = original teal/gold logo for light backgrounds
+//           "light" = white/gold version for the deep-teal footer
 export default function Logo({ size = "compact", variant = "dark" }) {
+  const src = variant === "light" ? "/logo-white.svg" : "/logo.svg";
   return (
-    <span
-      className={`brand-logo brand-logo-${size} brand-logo-${variant}`}
-      role="img"
-      aria-label="BWS Buy Wholesale"
-    >
-      {/* The "bws" wordmark. The gold smile sits under the "w",
-          matching Saifullah's logo artwork. */}
-      <span className="brand-mark" aria-hidden="true">
-        b
-        <span className="brand-w">
-          w
-          <svg className="brand-smile" viewBox="0 0 24 10" focusable="false">
-            <path
-              d="M2 2 Q12 11 22 2"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3.4"
-              strokeLinecap="round"
-            />
-          </svg>
-        </span>
-        s
-      </span>
-
-      {/* Stacked name + domain beside the wordmark. */}
-      <span className="brand-words" aria-hidden="true">
-        <span className="brand-name">
-          <span className="brand-buy">BUY</span> WHOLESALE
-        </span>
-        <span className="brand-domain">buywholesale.com</span>
-      </span>
-    </span>
+    // Plain <img> (not next/image) keeps this simple: the logo is a
+    // small local file and needs no optimization pipeline.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      className={`brand-logo brand-logo-${size}`}
+      src={src}
+      alt="BWS Buy Wholesale — buywholesale.com"
+      width={900}
+      height={188}
+    />
   );
 }

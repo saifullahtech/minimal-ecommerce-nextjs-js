@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 
-export const metadata = { title: "Your account — MINIMAL." };
+export const metadata = { title: "Your account — BWS Buy Wholesale" };
 
 // Account hub: simple cards linking to each account area.
 const cards = [

@@ -2,7 +2,7 @@ import Breadcrumb from "@/components/ui/Breadcrumb";
 import ProductGrid from "@/components/product/ProductGrid";
 import { getNewArrivals } from "@/lib/data/products";
 
-export const metadata = { title: "New arrivals — MINIMAL." };
+export const metadata = { title: "New arrivals — BWS Buy Wholesale" };
 
 export default function NewArrivalsPage() {
   return (

@@ -5,7 +5,7 @@ import ProductGrid from "@/components/product/ProductGrid";
 import { promos, categoryTiles } from "@/lib/data/sections";
 import { products } from "@/lib/data/products";
 
-export const metadata = { title: "Gift Guide — MINIMAL." };
+export const metadata = { title: "Gift Guide — BWS Buy Wholesale" };
 
 // Gift guide = category tiles + seasonal promos + giftable products
 // (aroma, bags, stationery). Rule is visible in code, not hard-coded.

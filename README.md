@@ -1,9 +1,11 @@
-# MINIMAL. — Next.js E-commerce Frontend (JavaScript)
+# BWS Buy Wholesale — Next.js E-commerce Frontend (JavaScript)
 
-A complete, minimalist e-commerce **front-end** built with Next.js (App Router)
-and plain JavaScript — no TypeScript, no Tailwind, only `next`, `react` and
-`react-dom` as dependencies. The layout/structure follows a calm, MUJI-inspired
-design language (white/beige, muted red accent, clean grids), but the branding,
+The **BWS Buy Wholesale** (buywholesale.com) e-commerce **front-end**, built
+with Next.js (App Router) and plain JavaScript — no TypeScript, no Tailwind,
+only `next`, `react` and `react-dom` as dependencies. Branding is BWS: deep
+teal (`#14524e`), mustard gold (`#dfa33c`) and sage panels, with a text/SVG
+logo in `components/layout/Logo.jsx`. The layout/structure follows a calm,
+reference-inspired design language (clean grids), and
 **factual static data** (product names, prices, badges, category/section
 labels — see `DATA_REFERENCE.md`) is included so the design can be studied
 and converted, but no third-party logo, product photos or marketing copy
@@ -31,7 +33,7 @@ app/                  Routes only — pages compose components + data
   about/ contact/ faq/ shipping/ returns/ privacy/ terms/
   not-found.jsx  layout.jsx  globals.css (design tokens + all styles)
 components/
-  layout/   AnnouncementBar, Header (mobile drawer + search), Footer
+  layout/   AnnouncementBar, Header (mobile drawer + search), Footer, Logo
   ui/       Button, Badge, Price, Rating, QuantitySelector,
             Breadcrumb, EmptyState, SectionHeading
   product/  ProductCard, ProductGrid, ProductVisual,
@@ -67,17 +69,17 @@ mobile menu, newsletter/contact/auth demo forms.
 
 ## Make it yours
 
-1. **Your logo:** drop it in `public/` and replace the marked `MINIMAL.`
-   text in `components/layout/Header.jsx` / `Footer.jsx`.
+1. **Logo:** BWS text/SVG logo lives in `components/layout/Logo.jsx`
+   (header = compact, footer = large/light). Favicon: `app/icon.svg`.
 2. **Real images:** set `image: "/products/<slug>.jpg"` per product in
    `lib/data/products.js` (files in `public/products/`).
    `ProductVisual.jsx` shows the photo everywhere automatically;
    `image: null` keeps the placeholder panel. Full guide: `DATA_REFERENCE.md`.
 3. **Real API:** replace the arrays in `lib/data/*` with `fetch()` calls that
    return the same shape; pages and components do not change.
-4. **Branding/colours:** edit the CSS variables at the top of
-   `app/globals.css` and the store name in `components/layout/Header.jsx` /
-   `Footer.jsx`.
+4. **Branding/colours:** BWS tokens (`--accent` teal, `--gold`, sage
+   `--bg`/`--surface`) are CSS variables at the top of `app/globals.css`;
+   edit them there and the whole store recolours.
 5. **Backend:** checkout, auth and forms show demo success states — connect
    your payment/auth/email APIs at the marked `onSubmit` handlers.
 

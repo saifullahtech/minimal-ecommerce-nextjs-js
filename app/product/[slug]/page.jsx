@@ -17,7 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const product = getProduct(slug);
-  return { title: product ? `${product.name} — MINIMAL.` : "Product — MINIMAL." };
+  return { title: product ? `${product.name} — BWS Buy Wholesale` : "Product — BWS Buy Wholesale" };
 }
 
 export default async function ProductPage({ params }) {

@@ -12,7 +12,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const category = getCategory(slug);
-  return { title: category ? `${category.name} — MINIMAL.` : "Collection — MINIMAL." };
+  return { title: category ? `${category.name} — BWS Buy Wholesale` : "Collection — BWS Buy Wholesale" };
 }
 
 export default async function CollectionPage({ params }) {

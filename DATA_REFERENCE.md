@@ -3,14 +3,15 @@
 This project replicates the **layout, structure and design language** of
 https://www.muji.us/ as closely as possible in Next.js + JavaScript, with
 **all static data included** so you can understand and convert it into your
-own system. Your own logo and product images (currently under design) plug
-in at the marked spots below — no component rewrites needed.
+own system. It is now branded **BWS Buy Wholesale** (buywholesale.com) with
+Saifullah's teal/gold/sage theme; product images plug in at the marked spots
+below — no component rewrites needed.
 
 > IP note: only **factual** data was extracted (product names, prices,
 > badges, category/section labels and order). No logo, product photos or
 > long marketing copy were downloaded, hotlinked or embedded. Product
-> descriptions are short original one-liners. Branding stays neutral
-> ("MINIMAL.") and visuals are CSS placeholder panels until you add yours.
+> descriptions are short original one-liners. Branding is BWS Buy Wholesale
+> and visuals are CSS placeholder panels until you add your photos.
 
 ## Data files
 
@@ -58,15 +59,15 @@ none were invented. The Rating component hides itself until real values exist.
 6. "Discover What's New" product row (New-badge products)
 7. Newsletter
 
-## Swap in YOUR logo (2 minutes)
+## Logo (done — BWS)
 
-1. Put your logo file in `public/` — e.g. `public/logo.svg`.
-2. In `components/layout/Header.jsx` replace the marked `MINIMAL.` text with:
-   ```jsx
-   <img src="/logo.svg" alt="Your Store" height={28} />
-   ```
-3. Do the same at the marked spot in `components/layout/Footer.jsx`.
-4. Store name in page titles: search for `MINIMAL.` in `app/` and replace.
+The BWS logo is a reusable text/SVG component,
+`components/layout/Logo.jsx` (lowercase teal "bws", gold smile under the
+"w", BUY in gold + WHOLESALE in teal, buywholesale.com underneath). Header
+uses `size="compact"`, footer `size="large" variant="light"`. Favicon is
+`app/icon.svg`. Colours come from the tokens at the top of
+`app/globals.css` (`--accent: #14524e`, `--gold: #dfa33c`, sage
+`--bg`/`--surface`).
 
 ## Swap in YOUR product images (per product)
 
@@ -87,7 +88,7 @@ none were invented. The Rating component hides itself until real values exist.
   your API returning the same shape — pages/components do not change.
 - **Prices/names:** edit `lib/data/products.js` only; every page updates.
 - **Colours/fonts:** edit the CSS variables at the top of `app/globals.css`
-  (off-white `--bg`, beige `--surface`, muted red `--accent: #7f0019`,
+  (sage `--bg`/`--surface`, deep teal `--accent: #14524e`, gold `--gold: #dfa33c`,
   square `--radius: 2px`).
 - **Checkout/auth:** demo success states — connect your APIs at the
   `onSubmit` handlers in `app/checkout`, `components/forms/AuthForm.jsx`.

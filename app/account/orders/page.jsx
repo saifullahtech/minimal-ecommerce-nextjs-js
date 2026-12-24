@@ -2,7 +2,7 @@ import Breadcrumb from "@/components/ui/Breadcrumb";
 import { sampleOrders } from "@/lib/data/content";
 import { formatPrice } from "@/lib/utils";
 
-export const metadata = { title: "Your orders — MINIMAL." };
+export const metadata = { title: "Your orders — BWS Buy Wholesale" };
 
 export default function OrdersPage() {
   return (

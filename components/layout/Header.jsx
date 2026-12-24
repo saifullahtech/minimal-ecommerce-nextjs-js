@@ -7,6 +7,7 @@ import Link from "next/link";
 import { primaryNav, utilityNav } from "@/lib/data/navigation";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
+import Logo from "@/components/layout/Logo";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -27,11 +28,9 @@ export default function Header() {
           ☰
         </button>
 
-        {/* LOGO SWAP: replace this text with your own logo, e.g.
-            <img src="/logo.svg" alt="Your Store" height={28} />
-            (put the file in /public). Same in Footer.jsx. */}
-        <Link href="/" className="logo" aria-label="MINIMAL. home">
-          MINIMAL<span className="logo-dot">.</span>
+        {/* Brand logo: reusable component, see components/layout/Logo.jsx */}
+        <Link href="/" className="logo-link" aria-label="BWS Buy Wholesale home">
+          <Logo size="compact" />
         </Link>
 
         {/* Menu labels/order come from lib/data/navigation.js */}

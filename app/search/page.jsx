@@ -2,7 +2,7 @@ import Breadcrumb from "@/components/ui/Breadcrumb";
 import ProductGrid from "@/components/product/ProductGrid";
 import { searchProducts } from "@/lib/data/products";
 
-export const metadata = { title: "Search — MINIMAL." };
+export const metadata = { title: "Search — BWS Buy Wholesale" };
 
 // The header search form submits here with ?q=..., read on the server.
 export default async function SearchPage({ searchParams }) {

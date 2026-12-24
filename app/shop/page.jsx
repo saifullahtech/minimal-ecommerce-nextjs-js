@@ -2,7 +2,7 @@ import Breadcrumb from "@/components/ui/Breadcrumb";
 import ShopExplorer from "@/components/product/ShopExplorer";
 import { products } from "@/lib/data/products";
 
-export const metadata = { title: "Shop all — MINIMAL." };
+export const metadata = { title: "Shop all — BWS Buy Wholesale" };
 
 // Server page passes static data into the client explorer, which owns
 // filter/sort state. Data fetching stays on the server side.

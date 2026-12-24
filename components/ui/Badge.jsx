@@ -1,4 +1,4 @@
-// Small label on product cards. Sale gets the muted red accent;
+// Small label on product cards. Gold for New, deep teal for Sale (BWS brand);
 // everything else stays neutral so the grid feels calm.
 export default function Badge({ children }) {
   if (!children) return null;

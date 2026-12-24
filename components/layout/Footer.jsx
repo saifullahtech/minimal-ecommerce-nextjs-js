@@ -11,7 +11,7 @@ import FooterNewsletter from "@/components/forms/FooterNewsletter";
 //
 // PLACEHOLDERS to replace before launch:
 //   - social hrefs below ("#") -> real BWS profile URLs
-//   - phone number +92 300 0000000 -> real WhatsApp/phone
+//   - phone number +1 (555) 000-0000 -> real WhatsApp/phone
 const SOCIALS = [
   { name: "facebook", label: "BWS on Facebook", filled: true },
   { name: "instagram", label: "BWS on Instagram" },
@@ -87,11 +87,11 @@ export default function Footer() {
           <a href="mailto:hello@buywholesale.com">
             <Icon name="mail" size={16} /> hello@buywholesale.com
           </a>
-          <a href="tel:+923000000000">
-            <Icon name="phone" size={16} /> +92 300 0000000
+          <a href="tel:+15550000000">
+            <Icon name="phone" size={16} /> +1 (555) 000-0000
           </a>
           <span className="footer-contact-line">
-            <Icon name="map-pin" size={16} /> Pakistan
+            <Icon name="map-pin" size={16} /> United States
           </span>
           <p className="footer-news-label">Wholesale offers, first in your inbox:</p>
           <FooterNewsletter />

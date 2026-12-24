@@ -50,6 +50,8 @@ const PATHS = {
       <path d="M8.5 10.5V6.8a3.5 3.5 0 0 1 7 0v3.7" />
     </>
   ),
+  // Chevron (mobile drawer link rows)
+  "chevron-right": <path d="M9 5l7 7-7 7" />,
   // Right arrow (hero primary button)
   "arrow-right": (
     <>
